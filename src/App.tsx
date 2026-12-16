@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Calendar, MapPin, Clock, Music, ChevronDown, Mail, Phone, Users } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Heart, Calendar, MapPin, Clock, ChevronDown, Mail, Phone, Music } from 'lucide-react';
 
-// Wedding date - customize this
-const WEDDING_DATE = new Date('2025-09-20T16:00:00');
+// Wedding date - January 14, 2027
+const WEDDING_DATE = new Date('2027-01-14T16:00:00');
 
 function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft());
@@ -121,7 +121,7 @@ function HeroSection() {
           transition={{ delay: 0.7 }}
           className="text-5xl md:text-8xl font-serif text-rose-900 mb-2"
         >
-          Sarah
+          Maha
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
@@ -137,7 +137,7 @@ function HeroSection() {
           transition={{ delay: 1.1 }}
           className="text-5xl md:text-8xl font-serif text-rose-900 mb-8"
         >
-          James
+          Omar
         </motion.h1>
 
         <motion.div
@@ -147,7 +147,7 @@ function HeroSection() {
           className="flex items-center justify-center gap-3 text-rose-600 text-lg md:text-xl"
         >
           <Calendar className="w-5 h-5" />
-          <span>September 20, 2025</span>
+          <span>January 14, 2027</span>
         </motion.div>
 
         <motion.div
@@ -192,17 +192,9 @@ function CountdownSection() {
   );
 }
 
-function OurStorySection() {
-  const milestones = [
-    { date: 'June 2019', title: 'First Meeting', description: 'We met at a coffee shop on a rainy afternoon. One look and we knew something special was beginning.' },
-    { date: 'August 2019', title: 'First Date', description: 'A sunset picnic at the park where we talked for hours and lost track of time.' },
-    { date: 'December 2020', title: 'Moving In Together', description: 'We decided to share our lives under one roof, filling it with love and laughter.' },
-    { date: 'February 2025', title: 'The Proposal', description: 'Under the cherry blossoms in full bloom, James asked the question that changed everything.' },
-    { date: 'September 2025', title: 'The Wedding', description: 'Our forever begins. We can\'t wait to celebrate with our favorite people.' },
-  ];
-
+function WeddingEventSection() {
   return (
-    <section className="py-20 px-4 bg-white/50">
+    <section className="py-20 px-4">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -210,121 +202,49 @@ function OurStorySection() {
         className="max-w-4xl mx-auto"
       >
         <h2 className="text-3xl md:text-5xl font-serif text-rose-900 text-center mb-4">
-          Our Love Story
-        </h2>
-        <p className="text-rose-500 text-lg text-center mb-16">How it all began...</p>
-
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-rose-200 hidden md:block" />
-
-          {milestones.map((milestone, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`flex items-center mb-12 ${
-                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-              } flex-col md:flex-row`}
-            >
-              <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'} mb-4 md:mb-0`}>
-                <span className="text-rose-400 font-medium text-sm uppercase tracking-wider">{milestone.date}</span>
-                <h3 className="text-2xl font-serif text-rose-800 mt-1">{milestone.title}</h3>
-                <p className="text-rose-600 mt-2">{milestone.description}</p>
-              </div>
-              <div className="hidden md:flex w-4 h-4 bg-rose-400 rounded-full border-4 border-rose-100 z-10 shrink-0" />
-              <div className="md:w-1/2" />
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-function EventDetailsSection() {
-  const events = [
-    {
-      icon: <Clock className="w-8 h-8" />,
-      title: 'Ceremony',
-      time: '4:00 PM',
-      location: 'The Grand Garden Chapel',
-      address: '123 Vineyard Lane, Napa Valley, CA',
-      description: 'Join us as we exchange vows in an intimate garden ceremony.',
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: 'Reception',
-      time: '6:00 PM',
-      location: 'The Estate Ballroom',
-      address: '123 Vineyard Lane, Napa Valley, CA',
-      description: 'Dinner, dancing, and celebration to follow the ceremony.',
-    },
-    {
-      icon: <Music className="w-8 h-8" />,
-      title: 'After Party',
-      time: '10:00 PM',
-      location: 'The Terrace Lounge',
-      address: '123 Vineyard Lane, Napa Valley, CA',
-      description: 'Keep the party going with cocktails and music under the stars.',
-    },
-  ];
-
-  return (
-    <section className="py-20 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-6xl mx-auto"
-      >
-        <h2 className="text-3xl md:text-5xl font-serif text-rose-900 text-center mb-4">
-          Wedding Events
+          Our Wedding
         </h2>
         <p className="text-rose-500 text-lg text-center mb-16">Join us for the celebration</p>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {events.map((event, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
-              className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-lg border border-rose-100 text-center hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-6 text-rose-500">
-                {event.icon}
-              </div>
-              <h3 className="text-2xl font-serif text-rose-800 mb-2">{event.title}</h3>
-              <p className="text-rose-500 font-medium text-lg mb-1">{event.time}</p>
-              <p className="text-rose-700 font-medium">{event.location}</p>
-              <p className="text-rose-400 text-sm mt-1 mb-4">{event.address}</p>
-              <p className="text-rose-600 text-sm">{event.description}</p>
-            </motion.div>
-          ))}
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-rose-100 text-center"
+        >
+          <div className="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-6 text-rose-500">
+            <Music className="w-10 h-10" />
+          </div>
+          <h3 className="text-3xl font-serif text-rose-800 mb-4">Wedding Ceremony & Reception</h3>
+          
+          <div className="space-y-4">
+            <div className="flex items-center justify-center gap-3 text-rose-600 text-lg">
+              <Calendar className="w-5 h-5" />
+              <span className="font-medium">Wednesday, January 14, 2027</span>
+            </div>
+            <div className="flex items-center justify-center gap-3 text-rose-600 text-lg">
+              <Clock className="w-5 h-5" />
+              <span className="font-medium">4:00 PM</span>
+            </div>
+            <div className="flex items-center justify-center gap-3 text-rose-600 text-lg">
+              <MapPin className="w-5 h-5" />
+              <span className="font-medium">The Grand Garden Estate</span>
+            </div>
+            <p className="text-rose-400 text-base">123 Vineyard Lane, Napa Valley, CA</p>
+          </div>
+
+          <p className="text-rose-600 mt-8 text-lg">
+            Join us as we celebrate our love with an intimate ceremony followed by dinner, dancing, and festivities.
+          </p>
+        </motion.div>
       </motion.div>
     </section>
   );
 }
 
-function RSVPSection() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    attending: 'yes',
-    guests: '1',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
+function LocationSection() {
+  // Replace this URL with your actual Google Maps link
+  const googleMapsUrl = 'https://maps.google.com/?q=38.5025,-122.2654';
 
   return (
     <section className="py-20 px-4 bg-white/50">
@@ -332,169 +252,69 @@ function RSVPSection() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-2xl mx-auto"
-      >
-        <h2 className="text-3xl md:text-5xl font-serif text-rose-900 text-center mb-4">
-          RSVP
-        </h2>
-        <p className="text-rose-500 text-lg text-center mb-12">
-          Kindly respond by August 1, 2025
-        </p>
-
-        <AnimatePresence mode="wait">
-          {!submitted ? (
-            <motion.form
-              key="form"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onSubmit={handleSubmit}
-              className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-rose-100"
-            >
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-rose-700 font-medium mb-2">Full Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition bg-white/50"
-                    placeholder="Your full name"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-rose-700 font-medium mb-2">Email</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition bg-white/50"
-                    placeholder="your@email.com"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-rose-700 font-medium mb-2">Will you attend?</label>
-                  <div className="flex gap-4">
-                    {['yes', 'no'].map((option) => (
-                      <label key={option} className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="attending"
-                          value={option}
-                          checked={formData.attending === option}
-                          onChange={(e) => setFormData({ ...formData, attending: e.target.value })}
-                          className="w-4 h-4 text-rose-500 accent-rose-500"
-                        />
-                        <span className="text-rose-700 capitalize">{option === 'yes' ? 'Joyfully Accept' : 'Regretfully Decline'}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-rose-700 font-medium mb-2">Number of Guests</label>
-                  <select
-                    value={formData.guests}
-                    onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition bg-white/50"
-                  >
-                    {[1, 2, 3, 4].map((n) => (
-                      <option key={n} value={n}>{n} {n === 1 ? 'Guest' : 'Guests'}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-rose-700 font-medium mb-2">Message for the Couple</label>
-                  <textarea
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-rose-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition bg-white/50 resize-none"
-                    placeholder="Share your wishes..."
-                  />
-                </div>
-
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-rose-400 to-rose-600 text-white rounded-xl font-medium text-lg shadow-lg hover:shadow-xl transition-shadow"
-                >
-                  Send RSVP
-                </motion.button>
-              </div>
-            </motion.form>
-          ) : (
-            <motion.div
-              key="thanks"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 shadow-lg border border-rose-100 text-center"
-            >
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-              >
-                <Heart className="w-16 h-16 text-rose-400 fill-rose-400 mx-auto mb-6" />
-              </motion.div>
-              <h3 className="text-2xl font-serif text-rose-800 mb-4">Thank You!</h3>
-              <p className="text-rose-600 text-lg">
-                {formData.attending === 'yes'
-                  ? "We're so excited to celebrate with you! Check your email for confirmation details."
-                  : "We're sorry you can't make it. You'll be in our hearts on our special day."}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </section>
-  );
-}
-
-function DressCodeSection() {
-  return (
-    <section className="py-20 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
         className="max-w-4xl mx-auto text-center"
       >
         <h2 className="text-3xl md:text-5xl font-serif text-rose-900 mb-4">
-          Dress Code
+          Venue Location
         </h2>
-        <p className="text-rose-500 text-lg mb-12">What to wear</p>
+        <p className="text-rose-500 text-lg mb-12">Find your way to our celebration</p>
 
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-rose-100">
-          <p className="text-2xl font-serif text-rose-800 mb-4">Formal / Black Tie Optional</p>
-          <p className="text-rose-600 text-lg mb-8">
-            We invite you to dress in your finest attire. Ladies, floor-length gowns or elegant cocktail dresses. 
-            Gentlemen, a tuxedo or dark suit would be perfect.
-          </p>
-          <div className="flex justify-center gap-4 flex-wrap">
-            {['🖤', '🤍', '🩷', '💜', '🤎'].map((emoji, i) => (
-              <motion.span
-                key={i}
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-4xl"
-              >
-                {emoji}
-              </motion.span>
-            ))}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-rose-100"
+        >
+          <div className="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-6 text-rose-500">
+            <MapPin className="w-10 h-10" />
           </div>
-          <p className="text-rose-400 text-sm mt-6">
-            Suggested palette: Rose, Ivory, Burgundy, Navy, Sage
-          </p>
-        </div>
+
+          <h3 className="text-2xl font-serif text-rose-800 mb-2">The Grand Garden Estate</h3>
+          <p className="text-rose-500 text-lg mb-2">123 Vineyard Lane</p>
+          <p className="text-rose-400 mb-8">Napa Valley, California 94558</p>
+
+          {/* Embedded Google Map */}
+          <div className="rounded-2xl overflow-hidden shadow-md mb-8 border border-rose-100">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50000!2d-122.2654!3d38.5025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDMwJzA5LjAiTiAxMjLCsDE1JzU1LjQiVw!5e0!3m2!1sen!2sus!4v1"
+              width="100%"
+              height="350"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Wedding Venue Location"
+              className="w-full"
+            />
+          </div>
+
+          <motion.a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-rose-400 to-rose-600 text-white rounded-xl font-medium text-lg shadow-lg hover:shadow-xl transition-shadow"
+          >
+            <MapPin className="w-5 h-5" />
+            Open in Google Maps
+          </motion.a>
+
+          <div className="mt-8 grid md:grid-cols-2 gap-6 text-left">
+            <div className="bg-rose-50/50 rounded-xl p-6">
+              <h4 className="font-serif text-rose-800 text-lg mb-2">🚗 By Car</h4>
+              <p className="text-rose-600 text-sm">
+                Free parking is available on-site. The venue is easily accessible from Highway 29.
+              </p>
+            </div>
+            <div className="bg-rose-50/50 rounded-xl p-6">
+              <h4 className="font-serif text-rose-800 text-lg mb-2">🏨 Nearby Hotels</h4>
+              <p className="text-rose-600 text-sm">
+                Several hotels are within 10 minutes. A room block will be announced soon.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </motion.div>
     </section>
   );
@@ -509,11 +329,11 @@ function Footer() {
         viewport={{ once: true }}
       >
         <Heart className="w-8 h-8 text-rose-400 fill-rose-400 mx-auto mb-6" />
-        <p className="text-2xl font-serif text-rose-800 mb-2">Sarah & James</p>
-        <p className="text-rose-500 mb-8">September 20, 2025 • Napa Valley, California</p>
+        <p className="text-2xl font-serif text-rose-800 mb-2">Maha & Omar</p>
+        <p className="text-rose-500 mb-8">January 14, 2027 • Napa Valley, California</p>
         
         <div className="flex justify-center gap-6 text-rose-400 mb-8">
-          <a href="mailto:sarah.james.wedding@email.com" className="hover:text-rose-600 transition-colors">
+          <a href="mailto:maha.omar.wedding@email.com" className="hover:text-rose-600 transition-colors">
             <Mail className="w-5 h-5" />
           </a>
           <a href="tel:+1234567890" className="hover:text-rose-600 transition-colors">
@@ -525,7 +345,7 @@ function Footer() {
           Made with ♥ for our special day
         </p>
         <p className="text-rose-300 text-xs mt-4">
-          #SarahAndJamesForever
+          #MahaAndOmarForever
         </p>
       </motion.div>
     </footer>
@@ -551,7 +371,7 @@ function Navigation() {
     >
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-center">
         <div className="flex gap-6 md:gap-8 text-sm md:text-base">
-          {['Details', 'Story', 'Events', 'RSVP'].map((item) => (
+          {['Countdown', 'Event', 'Location'].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
@@ -574,22 +394,16 @@ export default function App() {
       
       <HeroSection />
       
-      <div id="details">
+      <div id="countdown">
         <CountdownSection />
       </div>
       
-      <div id="story">
-        <OurStorySection />
+      <div id="event">
+        <WeddingEventSection />
       </div>
       
-      <div id="events">
-        <EventDetailsSection />
-      </div>
-      
-      <DressCodeSection />
-      
-      <div id="rsvp">
-        <RSVPSection />
+      <div id="location">
+        <LocationSection />
       </div>
       
       <Footer />

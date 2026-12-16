@@ -1,18 +1,14 @@
-# 💍 Wedding Invitation Website
+# 💍 Maha & Omar - Wedding Invitation
 
 A beautiful, animated wedding invitation website built with React, Tailwind CSS, and Framer Motion.
-
-![Wedding Invitation](https://img.shields.io/badge/Wedding-Invitation-rose?style=for-the-badge)
 
 ## ✨ Features
 
 - 🎨 Beautiful romantic design with rose color palette
-- ⏰ Live countdown timer to the wedding day
+- ⏰ Live countdown timer to the wedding day (January 14, 2027)
 - 💕 Animated floating hearts background
-- 📖 Love story timeline section
-- 📋 Event details (Ceremony, Reception, After Party)
-- 👗 Dress code section
-- 📝 RSVP form with confirmation
+- 🎵 Wedding event details (date, time, location)
+- 📍 Location section with embedded Google Map and directions
 - 📱 Fully responsive design
 - 🎭 Smooth scroll animations with Framer Motion
 - 🚀 Easy deployment to GitHub Pages
@@ -35,13 +31,13 @@ npm run build
 ### 1. Wedding Date
 Edit `src/App.tsx` and change the `WEDDING_DATE` constant:
 ```typescript
-const WEDDING_DATE = new Date('2025-09-20T16:00:00');
+const WEDDING_DATE = new Date('2027-01-14T16:00:00');
 ```
 
 ### 2. Names
 Search and replace in `src/App.tsx`:
-- Replace "Sarah" with the first person's name
-- Replace "James" with the second person's name
+- Replace "Maha" with the first person's name
+- Replace "Omar" with the second person's name
 
 ### 3. Venue & Location
 Update the venue details in the Hero section and Event Details section:
@@ -49,18 +45,20 @@ Update the venue details in the Hero section and Event Details section:
 <span>The Grand Garden Estate, Napa Valley</span>
 ```
 
-### 4. Love Story Timeline
-Edit the `milestones` array in `OurStorySection` to tell your own story.
+### 4. Google Maps Link
+Update the `googleMapsUrl` in the `LocationSection` component:
+```typescript
+const googleMapsUrl = 'https://maps.google.com/?q=YOUR_LATITUDE,YOUR_LONGITUDE';
+```
 
-### 5. Event Details
-Customize the events in `EventDetailsSection` with your ceremony, reception, and other events.
+Also update the embedded map iframe `src` with your actual location embed URL from Google Maps.
 
-### 6. Colors
+### 5. Colors
 The design uses a rose/pink color scheme. To change colors, modify the Tailwind classes throughout the app. Key color classes used:
 - `rose-50` to `rose-900` - Main color palette
 - Background gradient: `from-rose-50 via-white to-rose-50`
 
-### 7. GitHub Pages Base URL
+### 6. GitHub Pages Base URL
 If deploying to GitHub Pages, update `vite.config.js`:
 ```javascript
 base: '/your-repo-name/',
@@ -75,12 +73,6 @@ This project includes a GitHub Actions workflow that automatically deploys on pu
 2. Go to **Settings → Pages**
 3. Under "Build and deployment", select **GitHub Actions** as the source
 4. Push to `main` branch - it will auto-deploy!
-
-### Manual Deployment
-```bash
-npm run build
-# Upload the contents of the 'dist' folder to your hosting
-```
 
 ## 📂 Project Structure
 ```
@@ -99,17 +91,14 @@ npm run build
 
 1. **Hero** - Names, date, and venue with elegant animations
 2. **Countdown** - Live countdown timer to the big day
-3. **Our Story** - Interactive timeline of your relationship
-4. **Events** - Ceremony, Reception, and After Party details
-5. **Dress Code** - Attire guidance for guests
-6. **RSVP** - Interactive form for guest responses
-7. **Footer** - Contact info and wedding hashtag
+3. **Wedding Event** - Ceremony & reception details (date, time, location)
+4. **Location** - Embedded Google Map with directions and venue info
+5. **Footer** - Contact info and wedding hashtag
 
 ## 💡 Tips
 
 - Add your own photos by placing them in `public/images/` and referencing them in the components
-- For a real RSVP system, connect the form to a backend service (e.g., Google Forms, Formspree, or a custom API)
-- Add a Google Maps embed in the venue section for directions
+- Get your Google Maps embed URL by going to Google Maps → Share → Embed a map
 - Consider adding a gift registry link in the footer
 
 ## 📄 License
