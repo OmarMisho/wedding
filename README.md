@@ -1,6 +1,6 @@
 # 💍 Maha & Omar - Wedding Invitation
 
-A beautiful, animated wedding invitation website built with React, Tailwind CSS, and Framer Motion.
+A beautiful, animated wedding invitation website built with React, Tailwind CSS, and Framer Motion — ready to deploy on **GitHub Pages**.
 
 ## ✨ Features
 
@@ -9,97 +9,117 @@ A beautiful, animated wedding invitation website built with React, Tailwind CSS,
 - 💕 Animated floating hearts background
 - 🎵 Wedding event details (date, time, location)
 - 📍 Location section with embedded Google Map and directions
-- 📱 Fully responsive design
+- 📱 Fully responsive design (mobile, tablet, desktop)
 - 🎭 Smooth scroll animations with Framer Motion
-- 🚀 Easy deployment to GitHub Pages
+- 🚀 Auto-deploys to GitHub Pages on every push
 
-## 🚀 Quick Start
+---
 
-### Local Development
+## 🌐 Deploy to GitHub Pages (Step-by-Step)
+
+### Step 1: Create a GitHub Repository
+1. Go to [github.com/new](https://github.com/new)
+2. Name your repository (e.g., `wedding-invitation`)
+3. Set it to **Public** (required for free GitHub Pages)
+4. Do **NOT** initialize with README (we already have one)
+
+### Step 2: Push Your Code
+```bash
+git init
+git add .
+git commit -m "Wedding invitation for Maha & Omar"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git push -u origin main
+```
+
+### Step 3: Enable GitHub Pages
+1. Go to your repo on GitHub
+2. Click **Settings** → **Pages**
+3. Under "Build and deployment" → **Source**, select **GitHub Actions**
+4. The workflow will run automatically on every push to `main`
+
+### Step 4: Visit Your Live Site
+After the workflow completes (~1-2 minutes), your site will be live at:
+```
+https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/
+```
+
+---
+
+## 📝 Customization
+
+### Change Names
+Edit `src/App.tsx` — search for "Maha" and "Omar" and replace with your names.
+
+### Change Wedding Date
+Edit the `WEDDING_DATE` constant in `src/App.tsx`:
+```typescript
+const WEDDING_DATE = new Date('2027-01-14T16:00:00');
+```
+
+### Change Venue / Location
+Update the venue name and address in the `WeddingEventSection` and `LocationSection` components.
+
+### Change Google Maps Location
+1. Go to [Google Maps](https://maps.google.com)
+2. Search for your venue
+3. Click **Share** → **Embed a map** → Copy the iframe `src`
+4. Replace the iframe `src` in the `LocationSection` component
+5. Also update the `googleMapsUrl` variable with a direct link
+
+### Change Colors
+The design uses Tailwind's `rose` color palette. To change the theme, search and replace `rose` with another Tailwind color (e.g., `amber`, `emerald`, `violet`).
+
+---
+
+## 💻 Local Development
+
 ```bash
 npm install
 npm run dev
 ```
 
-### Build for Production
+Open [http://localhost:3000](http://localhost:3000)
+
+## 🔨 Build for Production
+
 ```bash
 npm run build
 ```
 
-## 📝 Customization
+Output will be in the `dist/` folder.
 
-### 1. Wedding Date
-Edit `src/App.tsx` and change the `WEDDING_DATE` constant:
-```typescript
-const WEDDING_DATE = new Date('2027-01-14T16:00:00');
-```
-
-### 2. Names
-Search and replace in `src/App.tsx`:
-- Replace "Maha" with the first person's name
-- Replace "Omar" with the second person's name
-
-### 3. Venue & Location
-Update the venue details in the Hero section and Event Details section:
-```typescript
-<span>The Grand Garden Estate, Napa Valley</span>
-```
-
-### 4. Google Maps Link
-Update the `googleMapsUrl` in the `LocationSection` component:
-```typescript
-const googleMapsUrl = 'https://maps.google.com/?q=YOUR_LATITUDE,YOUR_LONGITUDE';
-```
-
-Also update the embedded map iframe `src` with your actual location embed URL from Google Maps.
-
-### 5. Colors
-The design uses a rose/pink color scheme. To change colors, modify the Tailwind classes throughout the app. Key color classes used:
-- `rose-50` to `rose-900` - Main color palette
-- Background gradient: `from-rose-50 via-white to-rose-50`
-
-### 6. GitHub Pages Base URL
-If deploying to GitHub Pages, update `vite.config.js`:
-```javascript
-base: '/your-repo-name/',
-```
-
-## 🌐 Deploy to GitHub Pages
-
-### Automatic Deployment (Recommended)
-This project includes a GitHub Actions workflow that automatically deploys on push to `main`.
-
-1. Push this code to a GitHub repository
-2. Go to **Settings → Pages**
-3. Under "Build and deployment", select **GitHub Actions** as the source
-4. Push to `main` branch - it will auto-deploy!
+---
 
 ## 📂 Project Structure
 ```
 ├── .github/workflows/
-│   └── deploy.yml          # GitHub Pages deployment
+│   └── deploy.yml          # Auto-deploys to GitHub Pages
 ├── src/
 │   ├── App.tsx             # Main wedding invitation component
 │   ├── index.css           # Custom styles + Tailwind
 │   └── main.tsx            # Entry point
 ├── index.html              # HTML template
-├── vite.config.js          # Vite configuration
-└── package.json            # Dependencies
+├── vite.config.js          # Vite config (base: './' for GitHub Pages)
+├── package.json            # Dependencies
+└── README.md               # This file
 ```
 
-## 🎨 Sections Included
+## 🎨 Sections
 
-1. **Hero** - Names, date, and venue with elegant animations
-2. **Countdown** - Live countdown timer to the big day
-3. **Wedding Event** - Ceremony & reception details (date, time, location)
-4. **Location** - Embedded Google Map with directions and venue info
-5. **Footer** - Contact info and wedding hashtag
+1. **Hero** — Names, date, and venue with elegant animations
+2. **Countdown** — Live countdown timer to the big day
+3. **Wedding Event** — Ceremony & reception details
+4. **Location** — Embedded Google Map with directions
+5. **Footer** — Contact info and wedding hashtag
 
 ## 💡 Tips
 
-- Add your own photos by placing them in `public/images/` and referencing them in the components
-- Get your Google Maps embed URL by going to Google Maps → Share → Embed a map
-- Consider adding a gift registry link in the footer
+- Add photos by placing them in `public/images/` and referencing in components
+- Get your Google Maps embed URL: Google Maps → Share → Embed a map
+- The site is fully static — no backend needed
+- Works perfectly on mobile devices
 
 ## 📄 License
 
