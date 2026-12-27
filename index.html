@@ -1,17 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="You're invited to celebrate the wedding of Maha & Omar on January 14, 2027" />
-    <meta property="og:title" content="Maha & Omar - Wedding Invitation" />
-    <meta property="og:description" content="Join us as we celebrate our love on January 14, 2027 in Napa Valley, California" />
-    <meta property="og:type" content="website" />
-    <title>Maha & Omar - Wedding Invitation</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100e">
+  <meta name="description" content="A wedding invitation from two hearts, with love.">
+  <title>A day written in the stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="opening" id="opening">
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="opening-copy">
+      <p class="eyebrow">A little story, a lifetime of love</p>
+      <h1>It began<br>with a <em>hello.</em></h1>
+      <p class="opening-note">Two paths crossed. One beautiful story began.</p>
+    </div>
+    <div class="meet-scene" aria-label="An illustrated moment of two people meeting">
+      <div class="scene-glow"></div><div class="figure figure-one"><i></i></div><div class="figure figure-two"><i></i></div>
+      <span class="scene-caption">the moment everything changed</span>
+    </div>
+    <video class="meet-video" id="meet-video" muted playsinline preload="metadata" aria-label="A short video of the couple meeting">
+      <source src="assets/meet-cute.mp4" type="video/mp4">
+    </video>
+    <p class="video-hint" id="video-hint">Add your film to <code>assets/meet-cute.mp4</code> to make this moment yours.</p>
+    <button class="skip-button" id="skip-button" type="button">Open our invitation <span aria-hidden="true">↓</span></button>
+    <div class="opening-bottom"><span>with all our love</span><span class="tiny-star">✳</span></div>
+  </header>
+
+  <main class="invitation" id="invitation">
+    <nav class="topline"><a href="#opening" class="monogram">A <span>&</span> A</a><a href="#details">THE WEDDING <span>↓</span></a></nav>
+    <section class="welcome section-pad" id="welcome">
+      <div class="ornament" aria-hidden="true">✳ &nbsp; ✳ &nbsp; ✳</div>
+      <p class="eyebrow dark">IN THE NAME OF ALLAH, THE MOST GRACIOUS, THE MOST MERCIFUL</p>
+      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="verse">“And We created you in pairs.”</p>
+      <p class="citation">THE NOBLE QUR’AN · 78:8</p>
+      <div class="fine-rule"></div>
+      <p class="invite-line">With grateful hearts and the blessing of our families,</p>
+      <h2 class="names"><span class="name-one">Amina</span><i>&</i><span class="name-two">Adam</span></h2>
+      <p class="invite-line invite-bottom">invite you to celebrate the beginning of their forever.</p>
+      <a class="scroll-cue" href="#story"><span>SCROLL TO DISCOVER</span><b>↓</b></a>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="story-image" role="img" aria-label="A soft golden sunset over a garden"></div>
+      <div class="story-copy"><p class="eyebrow dark">A PROMISE, A PRAYER, A NEW BEGINNING</p>
+        <h2>Two souls.<br><em>One beautiful</em><br>journey.</h2>
+        <p>Somewhere between a first hello and a thousand little moments, we found our home in one another. With Allah’s blessing, and the love of everyone who brought us here, we can’t wait to begin this next chapter together.</p>
+        <div class="story-signature">Amina <span>♡</span> Adam</div>
+      </div>
+    </section>
+
+    <section class="details section-pad" id="details">
+      <div class="flower flower-left" aria-hidden="true">✿</div><div class="flower flower-right" aria-hidden="true">✿</div>
+      <p class="eyebrow dark">THE DAY WE’VE BEEN DREAMING OF</p>
+      <h2>Save the <em>date.</em></h2>
+      <p class="details-intro">We’ve tucked the details inside a little garden.<br>Brush away the petals to uncover them.</p>
+      <div class="date-card" id="date-card">
+        <div class="date-underlay">
+          <p class="card-kicker">JOIN US TO CELEBRATE</p>
+          <h3>Our Wedding</h3>
+          <div class="date-line"></div>
+          <p class="date-value">Saturday, <strong>18 September 2027</strong></p>
+          <p class="time-value">at <strong>4:30 in the afternoon</strong></p>
+          <p class="venue-value">The Garden Pavilion<br><span>21 Rosewater Lane, London</span></p>
+          <a class="map-link" href="https://maps.google.com/?q=The+Garden+Pavilion+London" target="_blank" rel="noreferrer">FIND US ON THE MAP ↗</a>
+        </div>
+        <canvas id="flower-cover" aria-label="Draw across the flowers to reveal the wedding date and location"></canvas>
+        <div class="cover-label" id="cover-label" aria-hidden="true"><span>✿</span><br>Sketch here<br>to reveal</div>
+      </div>
+      <button class="reveal-button" id="reveal-button" type="button">Brush away the flowers <span>✳</span></button>
+      <p class="rsvp">Kindly let us know by <strong>18 August 2027</strong><br><a href="mailto:hello@example.com?subject=Wedding%20RSVP">RSVP to our family ↗</a></p>
+    </section>
+
+    <footer><div class="footer-flower">✳</div><p>We can’t wait to celebrate with you.</p><div class="footer-names">Amina <span>&</span> Adam</div><small>MADE WITH LOVE · 2027</small></footer>
+  </main>
+  <script type="module" src="./script.js"></script>
+</body>
 </html>
