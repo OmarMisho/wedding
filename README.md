@@ -4,15 +4,15 @@ A lightweight, static wedding invitation designed to publish with GitHub Pages.
 
 ## Personalize it
 
-Open `index.html` and replace the sample names and event details:
+Open `index.html` to personalize the invitation. The current design follows the supplied reference and uses the details shown in it:
 
-- `Amina` and `Adam`: both names wherever they appear
-- `18 September 2027`, `4:30 in the afternoon`, and the pavilion address
-- The Google Maps URL on the `FIND US ON THE MAP` link (use a directions/share link for your venue)
-- The RSVP deadline and `hello@example.com` email address
+- Omar and Maha
+- Wednesday, 31 March 2027, 7:00–11:00 PM
+- White Plaza, Egyptian Shooting Club, Katameya
+- The Google Maps URL on the `FIND THE VENUE` link
 - The opening page title and romantic story, if you want different wording
 
-The Quran quotation is from Surah An-Naba (78:8). You can replace it with the verse and translation your family prefers.
+The Arabic verse and English translation are Surah An-Naba (78:8).
 
 ## Add your meeting video
 
